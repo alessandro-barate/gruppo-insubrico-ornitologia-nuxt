@@ -23,5 +23,11 @@ iframe {
   width: 100%;
   height: 3100px;
   margin-top: 8rem;
+
+  @media (max-width: 768px) {
+    height: 3500px;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+  }
 }
 </style>
