@@ -356,9 +356,9 @@ onUnmounted(() => {
     .panel-overlay {
       background: linear-gradient(
         90deg,
-        rgb(0, 0, 0) 0%,
-        rgba(0, 0, 0, 0.4) 30%,
-        rgba(0, 0, 0, 0.7) 100%
+        rgb(35, 49, 98) 0%,
+        rgba(35, 49, 98, 0.4) 30%,
+        rgba(35, 49, 98) 100%
       );
     }
 
