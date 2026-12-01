@@ -24,7 +24,6 @@ const loadContributions = async () => {
   }
 };
 
-const showPrivacy = ref(false);
 const showZoomedCard = ref(false);
 const showNewsletter = ref(false);
 
@@ -159,6 +158,9 @@ onUnmounted(() => {
                     <a href="#" @click.prevent="openZoomedCard">
                       Trasparenza sui Contributi Pubblici
                     </a>
+                  </p>
+                  <p>
+                    <NuxtLink to="/privacy">Informativa Privacy</NuxtLink>
                   </p>
                 </div>
               </div>

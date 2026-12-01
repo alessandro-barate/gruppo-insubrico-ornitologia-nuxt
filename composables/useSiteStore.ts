@@ -7,12 +7,7 @@ export const useSiteStore = () => {
   };
 };
 
-// Cookie banner text
-export const useCookies = () => {
-  return {
-    text: "Non collezioniamo cookie.",
-  };
-};
+// Testo del banner cookie e informativa privacy: composables/usePrivacy.ts
 
 // Meta descriptions per pagina (opzionale, per uso centralizzato)
 export const useMetaDescriptions = () => {

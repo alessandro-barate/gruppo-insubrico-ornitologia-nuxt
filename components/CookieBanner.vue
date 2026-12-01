@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { useCookies } from "~/composables/useSiteStore";
+// Banner dei cookie: testo breve sui cookie + informativa privacy completa.
+// All'arrivo sul sito l'informativa è chiusa (si apre con "Leggi
+// l'informativa privacy"); dal bottone "Cookies" il banner si apre con
+// l'informativa già aperta. Testi: composables/usePrivacy.ts.
 
 // Props
 const props = defineProps<{
@@ -12,8 +15,9 @@ const emit = defineEmits<{
 }>();
 
 // State
-const cookieInfo = useCookies();
+const { cookieHtml } = usePrivacyTexts();
 const showCookieBanner = ref(false);
+const showPrivacy = ref(false);
 const consentValidityDays = 180;
 const storageAvailable = ref(true);
 
@@ -100,8 +104,17 @@ const acceptCookies = () => {
     }
   }
   showCookieBanner.value = false;
+  showPrivacy.value = false;
   emit("close");
 };
+
+// Bottone "Cookies": banner con l'informativa già aperta
+watch(
+  () => props.forceShow,
+  (forced) => {
+    if (forced) showPrivacy.value = true;
+  },
+);
 
 // Lifecycle - solo client-side
 onMounted(() => {
@@ -118,15 +131,41 @@ onMounted(() => {
 
       <!-- Centered banner -->
       <div class="cookie-zoomed-container">
-        <div class="cookie-banner overlay gradient-color">
+        <div
+          class="cookie-banner overlay gradient-color"
+          :class="{ 'cookie-banner--privacy': showPrivacy }"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cookie-banner-title"
+        >
           <div class="cookie-banner-title">
-            <h3>Cookies</h3>
+            <h3 id="cookie-banner-title">Cookies</h3>
           </div>
 
           <hr />
 
-          <div class="cookie-banner-description">
-            <p>{{ cookieInfo.text }}</p>
+          <div class="cookie-banner-description" v-html="cookieHtml" />
+
+          <button
+            type="button"
+            class="cookie-banner-toggle"
+            :aria-expanded="showPrivacy"
+            aria-controls="cookie-banner-privacy"
+            @click="showPrivacy = !showPrivacy"
+          >
+            {{
+              showPrivacy
+                ? "Nascondi l'informativa privacy"
+                : "Leggi l'informativa privacy"
+            }}
+          </button>
+
+          <div
+            v-show="showPrivacy"
+            id="cookie-banner-privacy"
+            class="cookie-banner-privacy"
+          >
+            <PrivacyText />
           </div>
 
           <div class="cookie-banner-button">
@@ -184,6 +223,12 @@ onMounted(() => {
 
 .cookie-zoomed-container {
   width: 30%;
+  transition: width 0.4s ease;
+
+  // Con l'informativa aperta serve più spazio per leggere
+  &:has(.cookie-banner--privacy) {
+    width: min(760px, 90vw);
+  }
   position: fixed;
   bottom: 10%;
   left: 50%;
@@ -222,10 +267,40 @@ onMounted(() => {
     border-bottom: 2px solid rgba(255, 255, 255, 0.6);
   }
 
-  p {
+  .cookie-banner-description :deep(p) {
     font-size: 16px;
     margin-top: 1rem;
     color: rgba(255, 255, 255, 0.9);
+  }
+
+  .cookie-banner-toggle {
+    display: block;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: bisque;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  // Informativa completa: scorre dentro al banner
+  .cookie-banner-privacy {
+    max-height: 45vh;
+    overflow-y: auto;
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+
+    :deep(h2),
+    :deep(h3) {
+      color: bisque;
+    }
   }
 
   .cookie-banner-button {
@@ -250,7 +325,8 @@ onMounted(() => {
 
 // MEDIA QUERIES - MOBILE
 @media (max-width: 936px) {
-  .cookie-zoomed-container {
+  .cookie-zoomed-container,
+  .cookie-zoomed-container:has(.cookie-banner--privacy) {
     width: 100%;
     left: 0;
     bottom: 0;
@@ -265,6 +341,16 @@ onMounted(() => {
 
     .cookie-banner-title {
       text-align: center;
+    }
+
+    .cookie-banner.overlay {
+      padding: 28px 20px;
+    }
+
+    .cookie-banner .cookie-banner-privacy {
+      max-height: 50vh;
+      padding: 0.75rem 1rem;
+      font-size: 14px;
     }
   }
 

@@ -72,6 +72,8 @@ watch(
 
     <CookieBanner :force-show="showPanel" @close="showPanel = false" />
     <FooterComponent />
+    <!-- Informativa privacy (aperta da newsletter e modulo di contatto) -->
+    <PrivacyModal />
   </div>
 </template>
 

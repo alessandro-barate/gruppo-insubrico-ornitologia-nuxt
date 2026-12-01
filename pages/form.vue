@@ -18,12 +18,23 @@ const form = reactive({
   mail: "",
   message: "",
   website: "", // Honeypot, deve restare vuoto, se pieno è bot
+  privacy: false, // "Ho letto l'informativa privacy", obbligatorio
 });
+
+const { show: showPrivacy } = usePrivacyModal();
 
 const loading = ref(false);
 const feedback = ref(null); // { type: 'success' | 'error', text: string }
 
 async function submitForm() {
+  if (!form.privacy) {
+    feedback.value = {
+      type: "error",
+      text: "Per inviare il messaggio devi dichiarare di aver letto l'informativa privacy.",
+    };
+    return;
+  }
+
   loading.value = true;
   feedback.value = null;
 
@@ -39,6 +50,7 @@ async function submitForm() {
       text: "Messaggio inviato con successo!",
     };
     form.name = form.surname = form.mail = form.message = form.website = "";
+    form.privacy = false;
   } catch (e) {
     const msg =
       e?.data?.message || "Si è verificato un errore. Riprova più tardi.";
@@ -126,6 +138,19 @@ async function submitForm() {
             />
             <!-- END campo input -->
 
+            <!-- Consenso privacy -->
+            <label class="privacy-row">
+              <input v-model="form.privacy" type="checkbox" required />
+              <span>
+                Ho letto l'<button
+                  type="button"
+                  class="privacy-link"
+                  @click.prevent="showPrivacy"
+                >informativa privacy</button>*
+              </span>
+            </label>
+            <!-- END consenso privacy -->
+
             <!-- Bottone submit -->
             <button type="submit" :disabled="loading" class="static">
               {{ loading ? "Invio in corso..." : "Invia" }}
@@ -201,6 +226,45 @@ async function submitForm() {
           width: 1px;
           height: 1px;
           opacity: 0;
+        }
+
+        .privacy-row {
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-bottom: 1rem;
+          font-size: 0.95rem;
+          line-height: 1.4;
+          text-align: left;
+          cursor: pointer;
+
+          // gli stili globali danno margin auto agli span
+          span {
+            margin: 0;
+          }
+
+          input {
+            flex-shrink: 0;
+            width: 1rem;
+            height: 1rem;
+            margin: 0.15rem 0 0;
+            border: none;
+            cursor: pointer;
+          }
+
+          .privacy-link {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+            cursor: pointer;
+          }
         }
 
         .static {

@@ -22,7 +22,7 @@ const placeholder = computed(() =>
   props.variant === "menu" ? "Iscriviti alla Newsletter" : "La tua email",
 );
 const loading = computed(() => status.value === "loading");
-const privacyUrl = NEWSLETTER_PRIVACY_URL;
+const { show: showPrivacy } = usePrivacyModal();
 </script>
 
 <template>
@@ -76,13 +76,12 @@ const privacyUrl = NEWSLETTER_PRIVACY_URL;
     <label class="newsletter-form__consent">
       <input v-model="privacy" type="checkbox" :disabled="loading" />
       <span>
-        Acconsento a ricevere la newsletter del G.I.O.<template
-          v-if="privacyUrl"
-        >
-          (<NuxtLink :to="privacyUrl" target="_blank"
-            >informativa privacy</NuxtLink
-          >)</template
-        >
+        Ho letto l'<button
+          type="button"
+          class="newsletter-form__privacy-link"
+          @click.prevent="showPrivacy"
+        >informativa privacy</button> e acconsento a ricevere la newsletter del
+        G.I.O.
       </span>
     </label>
 
@@ -174,9 +173,18 @@ const privacyUrl = NEWSLETTER_PRIVACY_URL;
       cursor: pointer;
     }
 
-    a {
+    // "informativa privacy": un bottone che sembra un link
+    .newsletter-form__privacy-link {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
       color: inherit;
+      font: inherit;
       text-decoration: underline;
+      text-underline-offset: 0.15em;
+      cursor: pointer;
     }
   }
 

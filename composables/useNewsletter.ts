@@ -9,10 +9,8 @@
 // doppio opt-in: la mail di conferma la manda Mailchimp.
 // In dev risponde il mock server/api/newsletter/subscribe.post.ts.
 
-// Indirizzo dell'informativa privacy. Vuoto = testo del consenso senza
-// link. Quando la pagina esisterà, es. "/privacy", il link compare da solo
-// in tutti i form.
-export const NEWSLETTER_PRIVACY_URL = "";
+// Il link "informativa privacy" del consenso apre la finestra con
+// l'informativa completa (usePrivacyModal, composables/usePrivacy.ts).
 
 export type NewsletterStatus = "idle" | "loading" | "success" | "error";
 
