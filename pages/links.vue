@@ -306,7 +306,6 @@ onUnmounted(() => {
     padding-bottom: 12rem;
     background-position: center;
     background-size: cover;
-    // background-image: url(../assets/images/links-socials/gheppio.jpg);
 
     .title-container {
       width: 100%;
@@ -344,12 +343,10 @@ onUnmounted(() => {
 
   &.bg-portali {
     margin-left: 0;
-    // background-image: url(../assets/images/links-socials/nibbio-bruno.webp);
   }
 
   &.bg-turismo {
     margin-right: 0;
-    // background-image: url(../assets/images/links-socials/nibbio-reale.webp);
   }
 
   &.active {
