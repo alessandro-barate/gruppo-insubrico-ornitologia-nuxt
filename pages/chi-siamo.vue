@@ -15,7 +15,7 @@ useHead({
 
 // Testi e immagini modificabili dal pannello (Testi delle pagine → Chi siamo).
 // I testi qui sotto sono gli originali, usati finché il campo è vuoto.
-import teamDefault from "/images/chi-siamo/direttivo/gruppo-gio-2023.webp";
+import teamDefault from "/images/chi-siamo/direttivo/gruppo-3.webp";
 const { c, m, inline, bg } = await usePageContent("chi-siamo");
 
 // Foto facoltative sopra e sotto i paragrafi 2 e 3 della storia, tra le
@@ -40,7 +40,7 @@ const DEFAULTS = {
   history_3:
     "Scopo principale dell&rsquo;&nbsp;associazione &egrave; quello di <strong>promuovere l&rsquo;&nbsp;indagine ornitologica</strong> a livello provinciale ed insubrico, unitamente ad <strong>attivit&agrave; di divulgazione</strong> con l&rsquo;&nbsp;organizzazione di <strong>conferenze, corsi didattici e convegni</strong>. Si occupa di <strong>censimenti, monitoraggi, studi ecologici, pubblicazioni scientifiche e divulgative</strong> sull&rsquo;&nbsp;avifauna e <strong>collabora regolarmente con enti pubblici e privati e istituzioni territoriali</strong>, tra cui la Provincia di Varese, l&rsquo;&nbsp;Universit&agrave; degli Studi dell&rsquo;&nbsp;Insubria, le Comunit&agrave; Montane del Verbano e del Piambello.",
   board:
-    '<p><img src="/images/chi-siamo/outdoor-2.webp" alt="Foto di esempio: un gruppo di soci del G.I.O." loading="lazy"></p> <p class="last-paragraph"> Dal <strong>2025</strong> il direttivo è così composto. </p> <ul> <li>Presidente: Milo Manica</li> <li>Vice-presidenti: Daniela Casola e Fabio Saporetti</li> <li> Organo di amministrazione: Ilaria Cervellin, Silvio Cova, Nicola Larroux, Jacopo Sacchet </li> <li>Tesoriera e segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph">Negli anni passati:</p> <br /> <p class="last-paragraph"><strong>2022 - 2023 -2024</strong></p> <ul> <li>Presidente: Milo Manica</li> <li> Vice-presidenti: Luca Giussani fino al febbraio 2024, Walter Guenzani </li> <li> Organo di amministrazione: Daniela Casola, Luca Giussani sostituito da Giulia Belloni nel febbraio 2024, Rosita Pigni, Fabio Saporetti </li> <li>Tesoriera e segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph"><strong>2019 - 2020 -2021</strong></p> <ul> <li>Presidente: Walter Guenzani</li> <li>Vice-presidente: Milo Manica</li> <li> Organo di amministrazione: Roberto Aletti, Monica Carabella, Fabio Saporetti, Alessandra Stocchetti </li> <li>Tesoriere: Colin Douglas Parnell</li> <li>Segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph"><strong>2016 - 2017 -2018</strong></p> <ul> <li>Presidente: Monica Carabella</li> <li>Vice-presidente: Fabio Saporetti</li> <li> Consiglio direttivo: Roberto Aletti, Lorenzo Colombo, Walter Guenzani, Alessandro Madella sostituito da Michele Viganò nel febbraio 2018 </li> <li> Tesoriere: Alessandro Madella sostituito da Colin Douglas Parnell </li> <li>Segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph"><strong>2013 - 2014 -2015</strong></p> <ul> <li>Presidente: Monica Carabella</li> <li>Vice-presidente: Fabio Saporetti</li> <li> Consiglio direttivo: Roberto Aletti, Walter Guenzani, Alessandro Madella, Andrea Vidolini </li> <li>Tesoriere: Alessandro Madella</li> <li>Segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph"><strong>2010 - 2011 -2012</strong></p> <p class="last-paragraph">Primo consiglio Direttivo:</p> <ul> <li>Presidente: Fabio Saporetti</li> <li>Vice-presidente: Monica Carabella</li> <li> Consiglio direttivo: Paolo Casali sostituito da Andrea Vidolini nel 2012, Silvio Colaone, Walter Guenzani </li> <li> Non esisteva la carica ufficiale di tesoriere e di segretario amministrativo </li> </ul>',
+    '<p><img src="/images/chi-siamo/outdoor-2.webp" alt="Foto di esempio: un gruppo di soci del G.I.O." loading="lazy"></p> <p class="last-paragraph"> Dal <strong>2025</strong> il direttivo è così composto. </p> <ul> <li>Presidente: Milo Manica</li> <li>Vice-presidenti: Daniela Casola e Fabio Saporetti</li> <li> Organo di amministrazione: Ilaria Cervellin, Silvio Cova, Nicola Larroux, Jacopo Sacchet </li> <li>Tesoriera e segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph">Negli anni passati:</p> <br /> <p class="last-paragraph"><strong>2022 - 2023 -2024</strong></p> <ul> <li>Presidente: Milo Manica</li> <li> Vice-presidenti: Luca Giussani fino al febbraio 2024, Walter Guenzani </li> <li> Organo di amministrazione: Daniela Casola, Luca Giussani sostituito da Giulia Belloni nel febbraio 2024, Rosita Pigni, Fabio Saporetti </li> <li>Tesoriera e segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p><img src="/images/chi-siamo/outdoor-3.webp" alt="Foto di esempio: un gruppo di soci del G.I.O." loading="lazy"></p> <p class="last-paragraph"><strong>2019 - 2020 -2021</strong></p> <ul> <li>Presidente: Walter Guenzani</li> <li>Vice-presidente: Milo Manica</li> <li> Organo di amministrazione: Roberto Aletti, Monica Carabella, Fabio Saporetti, Alessandra Stocchetti </li> <li>Tesoriere: Colin Douglas Parnell</li> <li>Segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph"><strong>2016 - 2017 -2018</strong></p> <ul> <li>Presidente: Monica Carabella</li> <li>Vice-presidente: Fabio Saporetti</li> <li> Consiglio direttivo: Roberto Aletti, Lorenzo Colombo, Walter Guenzani, Alessandro Madella sostituito da Michele Viganò nel febbraio 2018 </li> <li> Tesoriere: Alessandro Madella sostituito da Colin Douglas Parnell </li> <li>Segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p><img src="/images/chi-siamo/outdoor-4.webp" alt="Foto di esempio: un gruppo di soci del G.I.O." loading="lazy"></p> <p class="last-paragraph"><strong>2013 - 2014 -2015</strong></p> <ul> <li>Presidente: Monica Carabella</li> <li>Vice-presidente: Fabio Saporetti</li> <li> Consiglio direttivo: Roberto Aletti, Walter Guenzani, Alessandro Madella, Andrea Vidolini </li> <li>Tesoriere: Alessandro Madella</li> <li>Segretaria amministrativa: Rosita Pigni</li> </ul> <br /> <p class="last-paragraph"><strong>2010 - 2011 -2012</strong></p> <p class="last-paragraph">Primo consiglio Direttivo:</p> <ul> <li>Presidente: Fabio Saporetti</li> <li>Vice-presidente: Monica Carabella</li> <li> Consiglio direttivo: Paolo Casali sostituito da Andrea Vidolini nel 2012, Silvio Colaone, Walter Guenzani </li> <li> Non esisteva la carica ufficiale di tesoriere e di segretario amministrativo </li> </ul>',
 };
 
 // Stato
@@ -321,7 +321,7 @@ onMounted(() => {
                     @click="toggleSection('year')"
                   >
                     <div class="card-default d-flex">
-                      <span class="bg-blue">diventa socio del g.i.o.</span>
+                      <span class="bg-blue">diventa socio</span>
                     </div>
                     <div class="card-hover bg-blue">
                       <img
@@ -358,7 +358,7 @@ onMounted(() => {
                     @click="displayModal('year')"
                   >
                     <div class="card-default d-flex">
-                      <span class="bg-blue">diventa socio del g.i.o.</span>
+                      <span class="bg-blue">diventa socio</span>
                     </div>
                   </div>
                 </div>
@@ -395,12 +395,20 @@ ul,
   width: 70%;
   list-style: disc;
   margin-top: 1rem;
+
+  @media (max-width: 768px) {
+    width: 90%;
+  }
 }
 
 // Il direttivo arriva da v-html (pannello o default): stili con :deep.
 // Si usano i tag (p, ul) e non le classi, che l'editor del pannello toglie.
 .fourth-block > :deep(p) {
   width: 70%;
+
+  @media (max-width: 768px) {
+    width: 90%;
+  }
 }
 // L'editor del pannello mette il testo delle voci in <li><p>…</p></li>
 .fourth-block :deep(li > p) {
@@ -415,11 +423,10 @@ ul,
   margin-top: 1.5rem;
 }
 // Foto inserite dal pannello nel testo del direttivo (es. tra l'anno e
-// l'elenco dei nomi): larghe quanto la colonna del testo, al massimo 560px
+// l'elenco dei nomi): larghe quanto la colonna del testo
 .fourth-block :deep(img) {
   display: block;
   width: 100%;
-  max-width: 560px;
   height: auto;
   margin: 1.5rem auto;
   border-radius: 0.5rem;
@@ -454,7 +461,7 @@ ul,
   .title-section {
     position: relative;
     width: 100%;
-    height: 700px;
+    height: 960px;
     overflow: hidden;
     margin-bottom: 3rem;
 
@@ -464,7 +471,10 @@ ul,
   }
 
   .jumbo-bg {
-    background: url(/images/chi-siamo/jumbo.webp) center/cover no-repeat;
+    // Copertina predefinita: foto di gruppo del 2023
+    // (una foto caricata dal pannello in «Testata · immagine» la sostituisce)
+    background: url(/images/chi-siamo/direttivo/gruppo-gio-2023.webp)
+      center/cover no-repeat;
 
     .title {
       text-align: center;
@@ -568,6 +578,7 @@ ul,
 
     img {
       width: 60%;
+      border-radius: 0.5rem;
     }
   }
 }
@@ -586,7 +597,7 @@ ul,
   transition: min-height 0.5s ease;
 
   background-image:
-    linear-gradient(90deg, #0000002c, #0000002c),
+    linear-gradient(90deg, #0000008a, #00000079),
     // linear-gradient(90deg, #233162, #233162b6)
     url(/images/chi-siamo/aironi-bianchi.webp);
 
@@ -624,7 +635,7 @@ ul,
   .details-container.desktop-only {
     width: 100%;
     margin: 0 auto;
-    padding-top: 5rem;
+    padding-top: 3rem;
 
     .selection-bar {
       display: flex;
@@ -802,7 +813,9 @@ ul,
 
     .subscribe-section {
       min-height: auto;
-      padding-bottom: 8rem;
+      // spazio sotto la card «Diventa socio» perché il fondo grigio
+      // obliquo del footer non la copra
+      padding-bottom: 16rem;
 
       .subscribe-container {
         .subscribe-box {
@@ -839,7 +852,7 @@ ul,
                 container-type: inline-size;
                 background-size: cover;
                 background-position: center;
-                background-image: url(../assets/images/activities-section/grid-1.webp);
+                background-image: url(/images/chi-siamo/diventare-soci.webp);
 
                 .card-default {
                   position: absolute;

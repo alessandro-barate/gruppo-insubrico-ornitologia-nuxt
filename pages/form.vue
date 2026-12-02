@@ -293,4 +293,64 @@ async function submitForm() {
     }
   }
 }
+
+// Telefono: campi uno sotto l'altro, larghi quanto lo schermo
+// (il textarea con cols="50" altrimenti esce a destra)
+@media (max-width: 768px) {
+  .container {
+    padding-bottom: 6rem;
+
+    .col {
+      width: 100%;
+
+      .form-title {
+        margin-top: 2.5rem;
+        padding: 0 1rem;
+      }
+
+      .form-container {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+
+        form,
+        .bottom-text {
+          width: 90%;
+        }
+
+        form {
+          .details-row,
+          .email-row {
+            margin-bottom: 3rem;
+          }
+
+          // le <label> vuote, in colonna, aggiungerebbero spazio tra i campi
+          label:empty {
+            display: none;
+          }
+
+          .details-row {
+            flex-direction: column;
+            gap: 3rem;
+
+            #name,
+            #surname {
+              width: 100%;
+            }
+          }
+
+          .email-row #mail,
+          .message-row textarea {
+            width: 100%;
+            max-width: 100%;
+          }
+
+          .privacy-row {
+            justify-content: flex-start;
+            margin-top: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
 </style>

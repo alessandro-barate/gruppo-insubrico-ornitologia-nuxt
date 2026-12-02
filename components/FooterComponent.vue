@@ -99,7 +99,7 @@ onUnmounted(() => {
                 <p class="address">
                   Via Alessandro Manzoni 21 - 21050 Clivio (VA)
                 </p>
-                <p>&copy; 2014</p>
+                <p>&copy; 2026</p>
               </div>
 
               <!-- Footer details columns -->
